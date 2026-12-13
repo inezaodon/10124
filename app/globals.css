@@ -2,60 +2,143 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+  Dark-first stage (after Framer's DESIGN.md): near-black canvas, charcoal surface lift,
+  white ink, one signal color (Notre Dame gold) for links, focus and "selected".
+  White pills for primary actions, charcoal pills for secondary. No gradients, no glass.
+*/
 :root {
-  color-scheme: light;
-}
-
-.dark {
   color-scheme: dark;
+  --canvas: 9 9 9;
+  --surface: 20 20 20;
+  --surface-2: 28 28 28;
+  --line: 38 38 38;
+  --ink: 255 255 255;
+  --ink-soft: 200 200 200;
+  --muted: 153 153 153;
+  --accent: 214 186 120;
 }
 
-/* Light: warm neutral canvas + one soft cool wash (no purple rainbow mesh) */
+html {
+  -webkit-tap-highlight-color: transparent;
+  background: rgb(var(--canvas));
+}
+
 body {
-  @apply min-h-screen antialiased text-slate-900;
-  background-color: #fafaf8;
-  background-image: radial-gradient(ellipse 120% 80% at 100% 0%, rgba(45, 212, 191, 0.06), transparent 50%);
+  @apply min-h-screen bg-canvas font-sans text-ink antialiased;
+  font-feature-settings: "ss01", "cv11";
 }
 
-/* Dark: deep zinc, subtle warmth (no purple AI-slop glows) */
-.dark body {
-  @apply text-zinc-100;
-  background-color: #0c0d10;
-  background-image:
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(45, 212, 191, 0.07), transparent 55%),
-    radial-gradient(ellipse 50% 40% at 100% 100%, rgba(251, 191, 36, 0.04), transparent 45%);
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+::selection {
+  background: rgb(var(--accent) / 0.35);
+}
+
+@media (pointer: fine) {
+  html {
+    overscroll-behavior: none;
+  }
+}
+
+/* Infinite marquee: transform-only, paused on hover/focus, off under reduced motion. */
+@keyframes marquee-left {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  from {
+    transform: translate3d(-50%, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-left var(--marquee-duration, 60s) linear infinite;
+}
+
+.marquee-track[data-direction="right"] {
+  animation-name: marquee-right;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+  .marquee {
+    overflow-x: auto;
+  }
 }
 
 @layer components {
-  .section-label {
-    @apply text-xs font-bold uppercase tracking-widest text-teal-800 dark:text-teal-400/90;
+  .section-label,
+  .pop-kicker {
+    @apply font-mono text-xs font-medium uppercase tracking-[0.14em] text-muted;
   }
 
-  .pop-glass {
-    @apply rounded-3xl border border-slate-200/90 bg-white/85 shadow-lg shadow-slate-900/5 backdrop-blur-md dark:border-zinc-700/80 dark:bg-zinc-900/75 dark:shadow-black/40;
+  .display-xl {
+    @apply text-[clamp(2.5rem,5.6vw,5.25rem)] font-medium leading-[0.98] tracking-[-0.05em];
   }
 
+  .section-title {
+    @apply mt-3 text-[clamp(2rem,4.5vw,3.75rem)] font-medium leading-[1] tracking-[-0.045em] text-ink;
+  }
+
+  .pop-glass,
   .pop-glass-soft {
-    @apply rounded-2xl border border-slate-200/80 bg-white/75 shadow-md shadow-slate-900/5 backdrop-blur-sm dark:border-zinc-700/60 dark:bg-zinc-900/55 dark:shadow-black/30;
+    @apply rounded-2xl bg-surface;
+  }
+
+  .focus-ring {
+    @apply outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-canvas;
   }
 
   .pop-btn-primary {
-    @apply inline-flex items-center justify-center rounded-xl bg-teal-600 px-4 py-2.5 text-sm font-semibold text-white shadow-md shadow-teal-600/20 transition hover:bg-teal-700 active:scale-[0.98] dark:bg-teal-500 dark:text-zinc-950 dark:shadow-teal-900/30 dark:hover:bg-teal-400;
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-canvas transition-[transform,background-color] duration-200 hover:bg-ink/85 active:scale-[0.97] disabled:opacity-60;
   }
 
   .pop-btn-secondary {
-    @apply inline-flex items-center justify-center rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-800 shadow-sm transition hover:border-slate-400 hover:bg-slate-50 dark:border-zinc-600 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-500 dark:hover:bg-zinc-800/80;
+    @apply focus-ring inline-flex items-center justify-center gap-2 rounded-full bg-surface-2 px-5 py-3 text-sm font-medium text-ink transition-[transform,background-color] duration-200 hover:bg-line active:scale-[0.97];
   }
 
-  .pop-kicker {
-    @apply text-xs font-bold uppercase tracking-widest text-teal-800 dark:text-teal-400/90;
+  .icon-btn {
+    @apply focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full bg-surface-2 text-ink transition-[transform,background-color] duration-200 hover:bg-line active:scale-95 disabled:opacity-40;
   }
 
   .pop-link {
-    @apply font-semibold text-teal-700 underline decoration-teal-600/35 underline-offset-2 transition hover:text-teal-800 hover:decoration-teal-600/60 dark:text-teal-400 dark:decoration-teal-500/40 dark:hover:text-teal-300;
+    @apply focus-ring rounded-sm font-medium text-accent underline decoration-accent/40 underline-offset-4 transition-[text-decoration-color] hover:decoration-accent;
   }
 
   .pop-input {
-    @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none transition placeholder:text-slate-400 focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20 dark:border-zinc-600 dark:bg-zinc-950/90 dark:focus:border-teal-500;
+    @apply w-full rounded-xl border border-line bg-surface px-4 py-3 text-ink transition-[border-color,box-shadow] placeholder:text-muted focus:border-accent focus:outline-none focus:ring-2 focus:ring-accent/25;
+  }
+
+  select.pop-input {
+    background-color: rgb(var(--surface));
+    color: rgb(var(--ink));
   }
 }

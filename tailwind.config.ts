@@ -1,20 +1,24 @@
 import type { Config } from "tailwindcss";
 
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 export default {
   content: ["./app/**/*.{js,ts,jsx,tsx}", "./components/**/*.{js,ts,jsx,tsx}"],
-  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        brand: {
-          400: "#60a5fa",
-          500: "#3b82f6",
-          600: "#2563eb",
-          700: "#1d4ed8"
-        }
+        canvas: token("canvas"),
+        surface: token("surface"),
+        "surface-2": token("surface-2"),
+        line: token("line"),
+        ink: token("ink"),
+        "ink-soft": token("ink-soft"),
+        muted: token("muted"),
+        accent: token("accent")
       },
-      boxShadow: {
-        pop: "0 12px 40px -12px rgba(13, 148, 136, 0.2)"
+      fontFamily: {
+        sans: ["var(--font-geist-sans)", "ui-sans-serif", "system-ui", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "SFMono-Regular", "monospace"]
       }
     }
   },

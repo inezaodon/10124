@@ -1,6 +1,6 @@
 import fs from "fs/promises";
 import path from "path";
-import { slideshowCaptionFallbacks, slideshowCaptionOverrides } from "@/lib/content";
+import { slideshowCaptionOverrides } from "@/lib/content";
 
 const MIN_SLIDE_BYTES = 8000;
 
@@ -33,18 +33,13 @@ export async function getSlideshowSlides(): Promise<SlideshowSlide[]> {
     }
   }
 
-  return files.map((filename, index) => {
+  return files.map((filename) => {
     const override = slideshowCaptionOverrides[filename];
-    const caption =
-      override ??
-      slideshowCaptionFallbacks[index % slideshowCaptionFallbacks.length] ??
-      "A moment worth keeping on repeat.";
-
-    const label = filename.replace(/\.[^.]+$/, "").replace(/[-_]/g, " ");
+    const caption = override ?? "";
 
     return {
       src: `/images/slideshow/${filename}`,
-      alt: `Gallery photo: ${label}`,
+      alt: override ? `Photo: ${override}` : "Photo from Odon's gallery",
       caption
     };
   });

@@ -1,26 +1,15 @@
-"use client";
-
-import { useTheme } from "next-themes";
-import { useMemo } from "react";
-
 const GITHUB_USER = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "inezaodon";
 
-function chartSrc(username: string, dark: boolean) {
-  const u = encodeURIComponent(username);
-  if (dark) return `https://ghchart.xqsit94.in/dark:default/${u}`;
-  return `https://ghchart.xqsit94.in/${u}`;
-}
-
 export function GitHubContributions() {
-  const { resolvedTheme } = useTheme();
-  const src = useMemo(() => chartSrc(GITHUB_USER, resolvedTheme === "dark"), [resolvedTheme]);
-
+  const src = `https://ghchart.xqsit94.in/dark:default/${encodeURIComponent(GITHUB_USER)}`;
   return (
-    <div className="pop-glass-soft overflow-hidden p-3 dark:bg-zinc-900/80">
-      {/* eslint-disable-next-line @next/next/no-img-element -- external SVG; theme-specific URL */}
+    <div className="overflow-hidden rounded-3xl bg-surface p-5 sm:p-7">
+      {/* eslint-disable-next-line @next/next/no-img-element -- external SVG chart */}
       <img
         src={src}
         alt="GitHub contributions in the last year"
+        width={828}
+        height={128}
         className="h-auto w-full max-w-full"
         loading="lazy"
         decoding="async"

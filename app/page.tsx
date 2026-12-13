@@ -1,218 +1,238 @@
 import { ContactForm } from "@/components/contact-form";
+import { ExperienceTabs } from "@/components/experience-tabs";
 import { GitHubContributions } from "@/components/github-contributions";
+import { HeroMarquee } from "@/components/hero-marquee";
 import { OriginStoryLauncher } from "@/components/origin-story-overlay";
-import { PhotoSlideshow } from "@/components/photo-slideshow";
-import { ProjectGrid } from "@/components/project-grid";
+import { PaperGrid } from "@/components/paper-grid";
+import { PhotoWall } from "@/components/photo-wall";
+import { ProjectShowcase } from "@/components/project-showcase";
 import { SiteHeader } from "@/components/site-header";
+import { CONTACT_EMAIL } from "@/components/social-links";
+import { CountUp } from "@/components/ui/count-up";
+import { Reveal } from "@/components/ui/reveal";
 import { papers, resumeHighlights } from "@/lib/content";
+import { getDevtoPosts, getGitHubProjects } from "@/lib/api";
+import { projectScreenshots, toProjectView } from "@/lib/project-view";
 import { getSlideshowSlides } from "@/lib/slideshow";
-import { getDevtoPosts, getDiscordPresence, getGitHubProjects, techIconMap } from "@/lib/api";
 
 export const revalidate = 60;
 
+const dateFormat = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+
+/** Figures taken straight from the resume bullets in lib/content.ts. */
+const stats = [
+  { value: 100000, label: "Impostor iris pairs sampled per audit run, without N² model calls", decimals: 0 },
+  { value: 70000, label: "FFHQ face images used to train the 0.33M-parameter quality CNN", decimals: 0 },
+  { value: 0.866, label: "Pearson r between predicted and OFIQ face-image quality", decimals: 3 }
+];
+
+function SectionIntro({ label, title, children }: { label: string; title: string; children?: React.ReactNode }) {
+  return (
+    <Reveal className="mb-12 max-w-3xl">
+      <p className="section-label">{label}</p>
+      <h2 className="section-title">{title}</h2>
+      {children ? <p className="mt-5 max-w-2xl text-lg leading-snug text-muted">{children}</p> : null}
+    </Reveal>
+  );
+}
+
 export default async function HomePage() {
-  const [projectsResult, presenceResult, postsResult, slidesResult] = await Promise.allSettled([
+  const [projectsResult, postsResult, slidesResult] = await Promise.allSettled([
     getGitHubProjects(),
-    getDiscordPresence(),
     getDevtoPosts(),
     getSlideshowSlides()
   ]);
-  const projects = projectsResult.status === "fulfilled" ? projectsResult.value : [];
-  const presence = presenceResult.status === "fulfilled" ? presenceResult.value : null;
+  const projects = projectsResult.status === "fulfilled" ? projectsResult.value.map(toProjectView) : [];
   const posts = postsResult.status === "fulfilled" ? postsResult.value : [];
-  const slideshowSlides = slidesResult.status === "fulfilled" ? slidesResult.value : [];
-  const techStack = techIconMap(projects.map((project) => project.language));
+  const photos = slidesResult.status === "fulfilled" ? slidesResult.value : [];
+  const screenshots = projectScreenshots(projects);
+  const marqueePhotos = photos.slice(0, 14);
+  const education = resumeHighlights.education[0];
 
   return (
-    <main className="relative mx-auto max-w-6xl space-y-14 px-6 py-10">
+    <>
       <SiteHeader />
 
-      <section className="pop-glass relative overflow-hidden p-8 md:p-10">
-        <div
-          aria-hidden
-          className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full bg-teal-400/15 blur-3xl dark:bg-teal-500/10"
-        />
-        <div className="relative">
-          <p className="pop-kicker">Open to internships and collaborations</p>
-          <h2 className="mt-3 text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white md:text-4xl">
-            {resumeHighlights.title}
-          </h2>
-          <p className="mt-4 max-w-3xl text-lg text-slate-600 dark:text-slate-300">{resumeHighlights.pitch}</p>
-          <div className="mt-8 flex flex-col gap-4">
-            <OriginStoryLauncher />
-            <div className="flex flex-wrap gap-3">
-              <a href={resumeHighlights.resumeShortPath} target="_blank" rel="noreferrer" className="pop-btn-primary">
-                Get Resume Instantly
-              </a>
-              <a href="#gallery" className="pop-btn-secondary">
-                Open Photo Dashboard
-              </a>
-              <a href="https://github.com/inezaodon" target="_blank" rel="noreferrer" className="pop-btn-secondary">
-                Explore GitHub
-              </a>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section id="projects" className="space-y-1">
-        <p className="section-label">Portfolio</p>
-        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white md:text-3xl">Projects</h2>
-        <p className="mb-6 max-w-2xl text-slate-600 dark:text-slate-300">
-          Start here: hands-on projects with real code and real outcomes.
-        </p>
-        <ProjectGrid projects={projects} />
-      </section>
-
-      <section id="resume" className="grid gap-8 md:grid-cols-2">
-        <div className="pop-glass-soft space-y-5 p-6">
-          <p className="section-label">Experience</p>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Resume Highlights</h2>
-          <div className="space-y-2">
-            {resumeHighlights.education.map((edu) => (
-              <div key={edu.school}>
-                <p className="font-semibold">{edu.school}</p>
-                <p className="text-sm text-slate-600 dark:text-slate-300">{edu.degree}</p>
-                <p className="text-sm text-slate-500">{edu.detail}</p>
+      <main id="main">
+        {/* Hero: centered statement, then two opposing rows of real work and photos */}
+        <section className="overflow-hidden pb-24 pt-12 sm:pt-16">
+          <div className="mx-auto max-w-5xl px-6 text-center">
+            <Reveal>
+              <p className="section-label">{resumeHighlights.title}</p>
+              <h1 className="display-xl mx-auto mt-5 max-w-4xl">Odon Ineza builds ML systems and the software around them.</h1>
+              <p className="mx-auto mt-6 max-w-2xl text-lg leading-snug text-muted">{resumeHighlights.pitch}</p>
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <a href="#projects" className="pop-btn-primary">
+                  See My Work →
+                </a>
+                <a href={resumeHighlights.resumeShortPath} target="_blank" rel="noreferrer" className="pop-btn-secondary">
+                  Resume (PDF)
+                </a>
               </div>
-            ))}
-          </div>
-          <div className="space-y-3">
-            {resumeHighlights.experience.map((exp) => (
-              <article
-                key={`${exp.role}-${exp.org}`}
-                className="rounded-2xl border border-slate-200/80 bg-slate-50/80 p-4 dark:border-zinc-700 dark:bg-zinc-900/50"
-              >
-                <p className="font-semibold">
-                  {exp.role} · {exp.org}
-                </p>
-                <p className="text-xs text-slate-500">{exp.period}</p>
-                <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-700 dark:text-slate-300">
-                  {exp.bullets.map((bullet) => (
-                    <li key={bullet}>{bullet}</li>
-                  ))}
-                </ul>
-              </article>
-            ))}
-          </div>
-          <a href={resumeHighlights.resumeShortPath} target="_blank" rel="noreferrer" className="pop-btn-primary mt-2 inline-flex">
-            Get Resume Instantly (PDF)
-          </a>
-        </div>
-
-        <div className="space-y-4">
-          <p className="section-label">Gallery</p>
-          <h2 id="gallery" className="text-2xl font-extrabold text-slate-900 dark:text-white">Photo Dashboard</h2>
-          <p className="text-sm text-slate-600 dark:text-slate-300">
-            Real moments, fun energy, and yes, a little chaos in the best way.
-          </p>
-          <PhotoSlideshow slides={slideshowSlides} />
-          <div className="pop-glass-soft p-5">
-            <h3 className="font-semibold">What teammates can expect</h3>
-            <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-slate-600 dark:text-slate-300">
-              {resumeHighlights.strengths.map((strength) => (
-                <li key={strength}>{strength}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="papers" className="space-y-4">
-        <p className="section-label">Research</p>
-        <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Research & Writing</h2>
-        <p className="max-w-3xl text-slate-600 dark:text-slate-300">
-          Selected papers hosted on this site — CS and ML work listed first, each with a short summary.
-        </p>
-        <div className="grid gap-4">
-          {papers.map((paper) => (
-            <article
-              key={paper.file}
-              className="pop-glass-soft p-5 transition hover:shadow-md dark:hover:shadow-black/20"
-            >
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <h3 className="text-lg font-bold text-slate-900 dark:text-white">{paper.title}</h3>
-                <span className="rounded-full bg-amber-100 px-3 py-1 text-xs font-semibold text-amber-950 dark:bg-amber-950/40 dark:text-amber-200">
-                  {paper.category}
-                </span>
+              <div className="mt-5 flex justify-center">
+                <OriginStoryLauncher />
               </div>
-              <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">{paper.summary}</p>
-              <a href={paper.file} target="_blank" rel="noreferrer" className="pop-link mt-3 inline-block text-sm">
-                Open PDF
-              </a>
-            </article>
-          ))}
-        </div>
-      </section>
+            </Reveal>
+          </div>
 
-      <section className="grid gap-8 md:grid-cols-2">
-        <div className="space-y-4">
-          <p className="section-label">Blog</p>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Latest Writing</h2>
-          {posts.length ? (
-            <ul className="space-y-3">
-              {posts.map((post) => (
-                <li
-                  key={post.id}
-                  className="pop-glass-soft p-4 transition hover:shadow-md dark:hover:shadow-black/20"
-                >
-                  <a href={post.url} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
-                    {post.title}
-                  </a>
-                  <p className="text-sm text-slate-500">{new Date(post.published_at).toLocaleDateString()}</p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <div className="space-y-3">
-              <p className="pop-glass-soft p-4 text-sm text-slate-600 dark:text-slate-300">
-                Live Dev.to posts are unavailable right now, so here are featured writings from this portfolio.
-              </p>
-              {papers.slice(0, 3).map((paper) => (
-                <article
-                  key={paper.file}
-                  className="pop-glass-soft p-4"
-                >
-                  <a href={paper.file} target="_blank" rel="noreferrer" className="font-semibold hover:underline">
-                    {paper.title}
-                  </a>
-                  <p className="mt-1 text-sm text-slate-500">{paper.category}</p>
-                </article>
-              ))}
+          {screenshots.length || marqueePhotos.length ? (
+            <div className="mt-12">
+              <HeroMarquee top={screenshots.length ? screenshots : marqueePhotos} bottom={marqueePhotos} />
+              <p className="mt-5 text-center font-mono text-xs text-muted">Click any tile to open it</p>
             </div>
-          )}
-        </div>
+          ) : null}
+        </section>
 
-        <div className="space-y-4">
-          <p className="section-label">Stack</p>
-          <h2 className="text-2xl font-extrabold text-slate-900 dark:text-white">Tech Stack</h2>
-          <ul className="pop-glass-soft flex flex-wrap gap-3 p-4">
-            {techStack.slice(0, 10).map((tech) => (
-              <li
-                key={tech.label}
-                className="inline-flex items-center gap-2 rounded-xl bg-slate-100 px-3 py-1.5 text-sm font-medium text-slate-800 shadow-sm dark:bg-zinc-800 dark:text-zinc-200"
-              >
-                <i className={tech.iconClass} />
-                <span className="capitalize">{tech.label}</span>
+        {/* Numbers */}
+        <section aria-labelledby="impact-label" className="mx-auto max-w-6xl px-6 py-24">
+          <Reveal className="text-center">
+            <p className="section-label" id="impact-label">
+              Research, in numbers
+            </p>
+          </Reveal>
+          <ul className="mt-12 grid gap-10 sm:grid-cols-3">
+            {stats.map((stat, i) => (
+              <li key={stat.label} className="text-center">
+                <Reveal delay={i * 0.08}>
+                  <p className="text-[clamp(3rem,7vw,5.5rem)] font-medium leading-none tracking-[-0.05em]">
+                    <CountUp value={stat.value} decimals={stat.decimals} />
+                  </p>
+                  <p className="mx-auto mt-4 max-w-[16rem] text-sm leading-snug text-muted">{stat.label}</p>
+                </Reveal>
               </li>
             ))}
           </ul>
+        </section>
 
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-zinc-100">Live Status</h2>
-          <p className="text-slate-600 dark:text-slate-300">
-            {presence?.data
-              ? `Discord: ${presence.data.discord_status}${presence.data.listening_to_spotify && presence.data.spotify ? ` • Listening to ${presence.data.spotify.song} - ${presence.data.spotify.artist}` : ""}`
-              : "Set NEXT_PUBLIC_DISCORD_ID to enable Lanyard live presence."}
-          </p>
+        {/* Projects */}
+        <section id="projects" className="mx-auto max-w-6xl px-6 py-24">
+          <SectionIntro label="Selected work" title="Projects">
+            Open any card for the case study: figures you can enlarge, highlights, the stack, and links to the code and live
+            app.
+          </SectionIntro>
+          <Reveal>
+            <ProjectShowcase projects={projects} />
+          </Reveal>
+          <Reveal className="mt-16">
+            <p className="section-label mb-4">GitHub activity, last 12 months</p>
+            <GitHubContributions />
+          </Reveal>
+        </section>
 
-          <h2 className="text-xl font-extrabold text-slate-900 dark:text-zinc-100">GitHub Contributions</h2>
-          <GitHubContributions />
+        {/* Experience */}
+        <section id="experience" className="mx-auto max-w-6xl px-6 py-24">
+          <SectionIntro label="Experience" title="Research and engineering" />
+          <Reveal>
+            <ExperienceTabs items={resumeHighlights.experience} />
+          </Reveal>
+          <Reveal className="mt-4 grid gap-4 md:grid-cols-2">
+            <div className="rounded-3xl bg-surface p-7">
+              <p className="section-label">Skills</p>
+              <ul className="mt-5 space-y-3 text-[15px] leading-snug text-ink-soft">
+                {resumeHighlights.strengths.map((s) => (
+                  <li key={s}>{s}</li>
+                ))}
+              </ul>
+            </div>
+            <div className="flex flex-col justify-between rounded-3xl bg-surface p-7">
+              <div>
+                <p className="section-label">Education</p>
+                <p className="mt-5 text-xl font-medium tracking-[-0.02em]">{education.school}</p>
+                <p className="mt-1 text-ink-soft">{education.degree}</p>
+                <p className="mt-2 font-mono text-xs text-muted">{education.detail}</p>
+              </div>
+              <a href={resumeHighlights.resumeShortPath} target="_blank" rel="noreferrer" className="pop-btn-primary mt-8 self-start">
+                Download Resume
+              </a>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* Writing */}
+        <section id="writing" className="mx-auto max-w-6xl px-6 py-24">
+          <SectionIntro label="Research & writing" title="Papers and essays">
+            Open one to read the summary and preview the PDF without leaving the page.
+          </SectionIntro>
+          <Reveal>
+            <PaperGrid papers={papers} />
+          </Reveal>
+          {posts.length ? (
+            <Reveal className="mt-14">
+              <p className="section-label mb-4">On Dev.to</p>
+              <ul className="divide-y divide-line rounded-3xl bg-surface px-7">
+                {posts.map((post) => (
+                  <li key={post.id} className="flex flex-wrap items-baseline justify-between gap-2 py-5">
+                    <a href={post.url} target="_blank" rel="noreferrer" className="pop-link">
+                      {post.title}
+                    </a>
+                    <span className="font-mono text-xs tabular-nums text-muted">
+                      {dateFormat.format(new Date(post.published_at))}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </Reveal>
+          ) : null}
+        </section>
+
+        {/* Photos */}
+        {photos.length ? (
+          <section id="photos" className="mx-auto max-w-6xl px-6 py-24">
+            <SectionIntro label="Outside the editor" title="Photos" />
+            <Reveal>
+              <PhotoWall photos={photos} />
+            </Reveal>
+          </section>
+        ) : null}
+
+        {/* Contact */}
+        <section id="contact" className="mx-auto max-w-6xl px-6 py-24">
+          <Reveal className="grid gap-12 rounded-[2rem] bg-surface p-7 sm:p-12 md:grid-cols-12">
+            <div className="md:col-span-5">
+              <p className="section-label">Contact</p>
+              <h2 className="section-title">Ask me a specific question.</h2>
+              <p className="mt-5 text-[15px] leading-relaxed text-muted">
+                Pick a topic and I will reply to the email you give. Internship, research, and project questions are all
+                welcome.
+              </p>
+              <p className="mt-6 text-[15px] text-ink-soft">
+                Or email{" "}
+                <a href={`mailto:${CONTACT_EMAIL}`} className="pop-link">
+                  {CONTACT_EMAIL}
+                </a>
+              </p>
+            </div>
+            <div className="md:col-span-7">
+              <ContactForm />
+            </div>
+          </Reveal>
+        </section>
+      </main>
+
+      <footer className="mx-auto max-w-6xl px-6 pb-10 pt-16">
+        <p className="text-[clamp(3rem,12vw,9rem)] font-medium leading-[0.9] tracking-[-0.06em] text-surface-2" aria-hidden>
+          Odon Ineza
+        </p>
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-sm text-muted">
+          <p>{resumeHighlights.title}</p>
+          <div className="flex gap-6">
+            <a href="https://github.com/inezaodon" target="_blank" rel="noreferrer" className="focus-ring rounded-sm hover:text-ink">
+              GitHub
+            </a>
+            <a
+              href="https://www.linkedin.com/in/odon-ineza-7304a8271/"
+              target="_blank"
+              rel="noreferrer"
+              className="focus-ring rounded-sm hover:text-ink"
+            >
+              LinkedIn
+            </a>
+            <a href={resumeHighlights.resumeShortPath} target="_blank" rel="noreferrer" className="focus-ring rounded-sm hover:text-ink">
+              Resume
+            </a>
+          </div>
         </div>
-      </section>
-
-      <section id="contact" className="scroll-mt-8 pt-4">
-        <ContactForm />
-      </section>
-    </main>
+      </footer>
+    </>
   );
 }
