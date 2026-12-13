@@ -47,7 +47,7 @@ export function SocialLinks({ className = "" }: { className?: string }) {
             rel={href.startsWith("http") ? "noreferrer" : undefined}
             aria-label={label}
             title={label}
-            className="focus-ring inline-flex h-9 w-9 items-center justify-center rounded-md text-ink-soft transition-colors hover:bg-ink/5 hover:text-ink"
+            className="focus-ring inline-flex h-10 w-10 items-center justify-center rounded-full text-ink-soft transition-colors hover:bg-surface-2 hover:text-ink"
           >
             <Icon />
           </a>

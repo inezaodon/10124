@@ -14,7 +14,6 @@
     "framer-motion": "latest",
     "geist": "^1.10.0",
     "next": "latest",
-    "next-themes": "latest",
     "react": "latest",
     "react-dom": "latest",
     "resend": "latest"

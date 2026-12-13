@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useState } from "react";
 import { SocialLinks } from "@/components/social-links";
-import { ThemeToggle } from "@/components/theme-toggle";
 import { resumeShortPath } from "@/lib/resume-paths";
 
 const links = [
@@ -18,7 +17,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-canvas">
+    <header className="sticky top-0 z-50 bg-canvas/95">
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-6">
         <Link href="/" className="focus-ring rounded-sm text-[15px] font-semibold tracking-tight text-ink">
           Odon Ineza
@@ -38,12 +37,11 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-1">
           <SocialLinks className="hidden sm:flex" />
-          <ThemeToggle />
           <a
             href={resumeShortPath}
             target="_blank"
             rel="noreferrer"
-            className="pop-btn-primary ml-2 hidden px-3.5 py-2 sm:inline-flex"
+            className="pop-btn-primary ml-3 hidden px-4 py-2.5 sm:inline-flex"
           >
             Resume
           </a>
@@ -63,13 +61,13 @@ export function SiteHeader() {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Mobile" className="border-t border-line bg-canvas px-6 pb-5 pt-2 md:hidden">
+        <nav id="mobile-nav" aria-label="Mobile" className="bg-canvas px-6 pb-6 pt-2 md:hidden">
           <ul className="divide-y divide-line">
             {links.map((link) => (
               <li key={link.href}>
                 <a
                   href={link.href}
-                  className="focus-ring block py-3 text-base text-ink"
+                  className="focus-ring block py-4 text-2xl font-medium tracking-[-0.03em] text-ink"
                   onClick={() => setOpen(false)}
                 >
                   {link.label}
