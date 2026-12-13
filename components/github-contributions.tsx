@@ -2,6 +2,7 @@
 
 import { useTheme } from "next-themes";
 import { useMemo } from "react";
+import { useHydrated } from "@/lib/use-hydrated";
 
 const GITHUB_USER = process.env.NEXT_PUBLIC_GITHUB_USERNAME || "inezaodon";
 
@@ -13,10 +14,12 @@ function chartSrc(username: string, dark: boolean) {
 
 export function GitHubContributions() {
   const { resolvedTheme } = useTheme();
-  const src = useMemo(() => chartSrc(GITHUB_USER, resolvedTheme === "dark"), [resolvedTheme]);
+  const hydrated = useHydrated();
+  const dark = hydrated && resolvedTheme === "dark";
+  const src = useMemo(() => chartSrc(GITHUB_USER, dark), [dark]);
 
   return (
-    <div className="pop-glass-soft overflow-hidden p-3 dark:bg-zinc-900/80">
+    <div className="pop-glass-soft overflow-hidden p-3">
       {/* eslint-disable-next-line @next/next/no-img-element -- external SVG; theme-specific URL */}
       <img
         src={src}

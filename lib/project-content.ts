@@ -177,11 +177,11 @@ export const projectContentMap: Record<string, ProjectContent> = {
     title: "Intro to Iris Recognition",
     tagline: "Overnight study site for Daugman 2004 IrisCodes and Notre Dame’s ArcIris / NIST IREX stack.",
     shortSummary:
-      "Interactive briefing of the six-step iris pipeline — NIR capture, rubber-sheet unwrapping, 2,048-bit Gabor IrisCodes, then ArcIris embeddings and IREX metrics — with slides, sources, and a quiz.",
+      "Interactive briefing of the six-step iris pipeline (NIR capture, rubber-sheet unwrapping, 2,048-bit Gabor IrisCodes, then ArcIris embeddings and IREX metrics) with slides, sources, and a quiz.",
     fullDescription: [
       "This site is a first-night map of iris recognition: Daugman’s 2004 explainer of the IrisCode, then the modern Notre Dame / IREX stack that still starts from the same geometry. Tabs walk through Start here, Pipeline, Daugman 2004 slides, Deep learning, ArcIris, IREX, and a readiness quiz.",
       "The through-line is the six-step chain every method on the reading list shares: NIR capture, localize pupil and iris, rubber-sheet unwrap to polar, encode (classic Gabor phase or a neural embedding), match, and decide. Daugman invented steps 2–5 in the 1990s; ArcIris keeps 2–3 and replaces encode/match with ResNet100 + ArcFace on 512×64 polar images.",
-      "The Daugman tab is a full slide walkthrough of How iris recognition works: independence as a Hamming-distance test, HD ≤ 0.32 as a match, ~249 degrees of freedom, left ≠ right, and why iris could search at national scale when faces could not. ArcIris and IREX tabs turn that history into the numbers that matter on messy field data — FNIR at 1% FPIR, FTE, and why quality filtering is a forensic trap.",
+      "The Daugman tab is a full slide walkthrough of How iris recognition works: independence as a Hamming-distance test, HD ≤ 0.32 as a match, ~249 degrees of freedom, left ≠ right, and why iris could search at national scale when faces could not. ArcIris and IREX tabs turn that history into the numbers that matter on messy field data: FNIR at 1% FPIR, FTE, and why quality filtering is a forensic trap.",
       "Built as a static HTML study pack so the pipeline, independence test, and metric alphabet can be rehearsed without opening a paper cover-to-cover."
     ],
     highlights: [
@@ -197,37 +197,37 @@ export const projectContentMap: Record<string, ProjectContent> = {
       {
         src: "/images/projects/iris-pipeline.png",
         alt: "Iris recognition pipeline tab with the six-step chain",
-        caption: "Pipeline — capture, localize, unwrap, encode, match, decide."
+        caption: "Pipeline: capture, localize, unwrap, encode, match, decide."
       },
       {
         src: "/images/projects/iris-daugman.png",
         alt: "Daugman 2004 slide walkthrough",
-        caption: "Daugman 2004 slides — independence test and the IrisCode."
+        caption: "Daugman 2004 slides: independence test and the IrisCode."
       },
       {
         src: "/images/projects/iris-dl.png",
         alt: "Deep learning tab comparing where CNNs help vs IrisCodes",
-        caption: "Deep learning — where nets win, and where XOR still wins at scale."
+        caption: "Deep learning: where nets win, and where XOR still wins at scale."
       },
       {
         src: "/images/projects/iris-arciris.png",
         alt: "ArcIris vs TripletIris comparison",
-        caption: "ArcIris — ResNet100 + ArcFace on rubber-sheet polar images."
+        caption: "ArcIris: ResNet100 + ArcFace on rubber-sheet polar images."
       },
       {
         src: "/images/projects/iris-irex.png",
         alt: "NIST IREX metrics cheat sheet",
-        caption: "IREX — FNIR, FPIR, FTE, and the ranking alphabet."
+        caption: "IREX: FNIR, FPIR, FTE, and the ranking alphabet."
       },
       {
         src: "/images/projects/iris-quiz.png",
         alt: "Iris recognition readiness quiz",
-        caption: "Quiz — the questions that mean the pipeline is actually owned."
+        caption: "Quiz: the questions that mean the pipeline is actually owned."
       },
       {
         src: "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1400&q=80",
         alt: "Camera and lenses used to capture iris texture",
-        caption: "Capture — NIR cameras, not RGB selfies, make stromal texture visible."
+        caption: "Capture: NIR cameras, not RGB selfies, make stromal texture visible."
       }
     ],
     extraLinks: [
@@ -249,7 +249,7 @@ export const projectContentMap: Record<string, ProjectContent> = {
     fullDescription: [
       "Trading Model is an educational stochastic calculus stack aimed at liquid NASDAQ names and index options. Classical Brownian models are the baseline; Markov stochastic volatility (Heston) and rough Bergomi improve realism for fat tails, leverage (ρ < 0), and steep short-maturity implied-vol skews.",
       "Seven interactive engines share one umbrella site: Geometric Brownian Motion (Black–Scholes backbone), Wiener / Brownian paths, Ornstein–Uhlenbeck mean reversion, Heston spot–variance with leverage, Monte Carlo European options vs Black–Scholes, portfolio VaR / CVaR, and rough volatility. Each page exposes parameters, a Run control against the FastAPI backend, and Chart.js visuals.",
-      "The repo layers core SDE simulators, NASDAQ-oriented market-data adapters, strategy hooks, and a Node multi-agent orchestrator for parallel simulate / calibrate / backtest work. The public Firebase Hosting site is the demo surface; the API is the research engine. Not investment advice — no live brokerage connectivity.",
+      "The repo layers core SDE simulators, NASDAQ-oriented market-data adapters, strategy hooks, and a Node multi-agent orchestrator for parallel simulate / calibrate / backtest work. The public Firebase Hosting site is the demo surface; the API is the research engine. Not investment advice; no live brokerage connectivity.",
       "Use it to see how GBM, OU, Heston, and rough vol actually behave when you change drift, mean reversion, vol-of-vol, or Hurst-like roughness, instead of treating the models as black boxes."
     ],
     highlights: [
@@ -265,12 +265,12 @@ export const projectContentMap: Record<string, ProjectContent> = {
       {
         src: "/images/projects/trading-gbm.png",
         alt: "Geometric Brownian Motion simulator with SDE parameters",
-        caption: "GBM — exact log-Euler equity paths, the Black–Scholes backbone."
+        caption: "GBM: exact log-Euler equity paths, the Black–Scholes backbone."
       },
       {
         src: "/images/projects/trading-heston.png",
         alt: "Heston stochastic volatility project page",
-        caption: "Heston — spot and variance with correlated Brownian motions."
+        caption: "Heston: spot and variance with correlated Brownian motions."
       },
       {
         src: "/images/projects/trading-var.png",
@@ -280,12 +280,12 @@ export const projectContentMap: Record<string, ProjectContent> = {
       {
         src: "https://images.unsplash.com/photo-1590283603385-17ffb3a7f29f?auto=format&fit=crop&w=1400&q=80",
         alt: "Market chart and order book on a trading screen",
-        caption: "Markets — NASDAQ-oriented framing for research calibration."
+        caption: "Markets: NASDAQ-oriented framing for research calibration."
       },
       {
         src: "https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=1400&q=80",
         alt: "Laptop, watch, and phone showing candlestick charts",
-        caption: "Multi-surface research — paths, vol, and risk in one stack."
+        caption: "Multi-surface research: paths, vol, and risk in one stack."
       }
     ],
     extraLinks: [
@@ -301,15 +301,15 @@ export const projectContentMap: Record<string, ProjectContent> = {
     title: "CI/CD Self-Updating Internship Page",
     tagline: "Two live internship trackers that refresh from public sources twice a day via GitHub Actions.",
     shortSummary:
-      "CS and EE internship boards that fetch SimplifyJobs and underclassmen listings at runtime, with a twice-daily GitHub Actions digest — no manual refresh.",
+      "CS and EE internship boards that fetch SimplifyJobs and underclassmen listings at runtime, with a twice-daily GitHub Actions digest, so nothing needs a manual refresh.",
     fullDescription: [
       "One umbrella for two self-updating trackers. The CS site (ndpeeps_cs_internships) is a daily board of software internships pulled from SimplifyJobs/Summer internships and Underclassmen Opportunities. Views slice the same live JSON by day, big-tech / trading firms, and AI / ML / data roles. The client loads listings and markdown at runtime, so a Vercel deploy stays current without rebuilding the app for every new posting.",
       "The EE clone (ndpeeps_ee_internships) filters hardware-relevant roles: semiconductors and chip design, telecom, controls/robotics, signal/embedded, firmware/FPGA/ASIC, software-adjacent ML, and other hardware R&D. Company names stay large for fast scanning, with career hubs for Intel, NVIDIA, Qualcomm, TSMC, TI, Analog Devices, ASML, and defense labs.",
       "CI/CD is the product. GitHub Actions runs twice a day (~9 AM and ~9 PM Eastern): pull the latest listings, build a digest that highlights underclassmen and big-tech roles, and email it. The pages themselves are Vercel deploys; refreshing the browser is enough because the data is fetched live. A manual “Email today’s digest” control can re-run the workflow when you want an extra pass.",
-      "Collapsed here as a single portfolio piece because the CS and EE sites are the same idea — a self-updating internship page — with two tracks and two live URLs."
+      "Collapsed here as a single portfolio piece because the CS and EE sites are the same idea (a self-updating internship page) with two tracks and two live URLs."
     ],
     highlights: [
-      "Live fetch from SimplifyJobs plus underclassmen sources — the UI is not a frozen scrape.",
+      "Live fetch from SimplifyJobs plus underclassmen sources; the UI is not a frozen scrape.",
       "GitHub Actions cron twice daily (~9 AM / 9 PM ET) pulls listings and emails a digest.",
       "CS tracker: by day, big tech, and AI roles. EE tracker: semiconductors, telecom, controls, embedded, FPGA, and software-adjacent.",
       "Both boards ship on Vercel; opening the site always shows the latest JSON, not last week’s build."
@@ -321,32 +321,32 @@ export const projectContentMap: Record<string, ProjectContent> = {
       {
         src: "/images/projects/internships-cs-bigtech.png",
         alt: "CS internship tracker Big tech view",
-        caption: "CS tracker — Big tech slice of SimplifyJobs + underclassmen listings."
+        caption: "CS tracker: Big tech slice of SimplifyJobs + underclassmen listings."
       },
       {
         src: "/images/projects/internships-ee-semiconductors.png",
         alt: "EE internships semiconductors and chip design track",
-        caption: "EE tracker — semiconductors & chip design, grouped by date."
+        caption: "EE tracker: semiconductors & chip design, grouped by date."
       },
       {
         src: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1400&q=80",
         alt: "Analytics dashboard representing live listing metrics",
-        caption: "Self-updating dashboards — counts and filters refresh from live JSON."
+        caption: "Self-updating dashboards: counts and filters refresh from live JSON."
       },
       {
         src: "https://images.unsplash.com/photo-1618401471353-b98afee0b2eb?auto=format&fit=crop&w=1400&q=80",
         alt: "GitHub mascot in front of a laptop",
-        caption: "GitHub Actions — twice-daily pull, digest, and email."
+        caption: "GitHub Actions: twice-daily pull, digest, and email."
       },
       {
         src: "https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1400&q=80",
         alt: "Circuit board for electrical engineering internships",
-        caption: "EE track — hardware, silicon, firmware, and FPGA roles."
+        caption: "EE track: hardware, silicon, firmware, and FPGA roles."
       },
       {
         src: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=1400&q=80",
         alt: "Laptop with code editor open",
-        caption: "CS track — software, AI, and underclassmen-friendly listings."
+        caption: "CS track: software, AI, and underclassmen-friendly listings."
       }
     ],
     extraLinks: [

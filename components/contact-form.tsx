@@ -89,19 +89,10 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="pop-glass space-y-4 p-8" aria-describedby={statusId}>
-      <div>
-        <p className="pop-kicker">Email me</p>
-        <h3 className="mt-1 text-xl font-extrabold text-slate-900 dark:text-zinc-50">Ask a specific question</h3>
-        <p className="mt-1 text-sm text-slate-600 dark:text-zinc-400">
-          Pick a topic, write your question, and I will reply to the email you provide. Internship, research, and project
-          questions are all welcome.
-        </p>
-      </div>
-
+    <form onSubmit={handleSubmit} className="space-y-5" aria-describedby={statusId}>
       <div className="grid gap-4 md:grid-cols-2">
         <div className="space-y-1.5">
-          <label htmlFor={nameId} className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+          <label htmlFor={nameId} className="text-sm font-medium text-ink">
             Name
           </label>
           <input
@@ -110,14 +101,14 @@ export function ContactForm() {
             type="text"
             required
             autoComplete="name"
-            placeholder="Your name"
+            placeholder="Jane Doe"
             className="pop-input"
             onChange={onFieldChange}
           />
         </div>
 
         <div className="space-y-1.5">
-          <label htmlFor={emailId} className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+          <label htmlFor={emailId} className="text-sm font-medium text-ink">
             Email
           </label>
           <input
@@ -128,6 +119,7 @@ export function ContactForm() {
             autoComplete="email"
             inputMode="email"
             placeholder="you@example.com"
+            spellCheck={false}
             className="pop-input"
             onChange={onFieldChange}
           />
@@ -135,7 +127,7 @@ export function ContactForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label htmlFor={topicId} className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+        <label htmlFor={topicId} className="text-sm font-medium text-ink">
           What is this about?
         </label>
         <select
@@ -162,7 +154,7 @@ export function ContactForm() {
 
       {showProject ? (
         <div className="space-y-1.5">
-          <label htmlFor={projectId} className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+          <label htmlFor={projectId} className="text-sm font-medium text-ink">
             Which project?
           </label>
           <select id={projectId} name="project" required className="pop-input" onChange={onFieldChange} defaultValue="">
@@ -181,7 +173,7 @@ export function ContactForm() {
       )}
 
       <div className="space-y-1.5">
-        <label htmlFor={messageId} className="text-sm font-medium text-slate-800 dark:text-zinc-200">
+        <label htmlFor={messageId} className="text-sm font-medium text-ink">
           Your question
         </label>
         <textarea
@@ -189,7 +181,7 @@ export function ContactForm() {
           name="message"
           required
           rows={6}
-          placeholder="What would you like to ask? The more specific, the better I can reply."
+          placeholder="What would you like to ask…"
           className="pop-input resize-y"
           onChange={onFieldChange}
         />
@@ -198,14 +190,14 @@ export function ContactForm() {
       <button
         type="submit"
         disabled={state === "sending"}
-        className="pop-btn-primary w-full disabled:pointer-events-none disabled:opacity-60"
+        className="pop-btn-primary w-full sm:w-auto disabled:pointer-events-none"
       >
-        {state === "sending" ? "Sending…" : "Send question"}
+        {state === "sending" ? "Sending…" : "Send Question"}
       </button>
 
       <div id={statusId} role="status" aria-live="polite" className="min-h-[1.25rem] text-sm">
         {state === "success" && (
-          <p className="text-green-700 dark:text-green-400">Question sent. I’ll get back to you at the email you provided.</p>
+          <p className="text-ink">Question sent. I’ll get back to you at the email you provided.</p>
         )}
         {state === "error" && errorMessage && <p className="text-red-700 dark:text-red-400">{errorMessage}</p>}
       </div>

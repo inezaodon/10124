@@ -4,7 +4,7 @@ export const resumeHighlights = {
   name: "Odon Ineza",
   title: "Computer Science Student @ University of Notre Dame",
   pitch:
-    "I build practical ML systems and full-stack software that blend research rigor, product thinking, and measurable impact — from iris biometrics at Notre Dame CVRL to production web and CI/CD.",
+    "I build practical ML systems and full-stack software that blend research rigor, product thinking, and measurable impact, from iris biometrics at Notre Dame CVRL to production web and CI/CD.",
   education: [
     {
       school: "University of Notre Dame",
@@ -19,7 +19,7 @@ export const resumeHighlights = {
       period: "June 2026 – Present",
       bullets: [
         "Built a reproducible evaluation pipeline around CVRL’s ArcIris matcher (ResNet100 + ArcFace; NIST IREX 10, FNIR 0.048 at FPIR = 0.01) with a stable image_id from ingest through embeddings, pairwise scores, and impostor-tail reports.",
-        "Cached iris embeddings after rubber-sheet unwrap and sampled up to 100k impostor pairs while keeping every genuine pair — avoiding N² model calls.",
+        "Cached iris embeddings after rubber-sheet unwrap and sampled up to 100k impostor pairs while keeping every genuine pair, avoiding N² model calls.",
         "Tracked which irises dominate the impostor tail and cross-checked hits against ArcIris quality gates to separate capture/segmentation failures from true embedding collisions."
       ]
     },
@@ -72,7 +72,7 @@ export const originStory = {
   ]
 };
 
-/** Optional per-file captions; all other images use rotating fallbacks from `slideshowCaptionFallbacks`. */
+/** Optional per-file captions. Photos without one show no caption. */
 export const slideshowCaptionOverrides: Record<string, string> = {
   "IMG_0061.jpg": "Proof that debugging and good vibes can coexist.",
   "IMG_0787.jpg": "When the project ships and everything still works on the first deploy.",
@@ -80,18 +80,6 @@ export const slideshowCaptionOverrides: Record<string, string> = {
   "IMG_7023.jpg": "Face of someone who just fixed a bug that survived three code reviews."
 };
 
-export const slideshowCaptionFallbacks = [
-  "Real life > perfect lighting.",
-  "Core memory unlocked.",
-  "Low battery, high serotonin.",
-  "Documenting the plot twists.",
-  "Yes, I still think about this day.",
-  "Debug later; live now.",
-  "Proof I do touch grass sometimes.",
-  "Main character energy (debug build).",
-  "Chaos, but make it aesthetic.",
-  "Another slide, another story."
-];
 
 /** Papers ordered with CS / ML work first. */
 export const papers = [
@@ -107,7 +95,7 @@ export const papers = [
     category: "ML Engineering / Companion Report",
     file: "/papers/face-quality-model-fixes.pdf",
     summary:
-      "Companion fix log to the face-quality tech report. Audits ten issues spanning regression-to-the-mean at score extremes, training stability, documentation contradictions, and visualization gaps — with evidence and applied fixes in training, evaluation, and reporting code."
+      "Companion fix log to the face-quality tech report. Audits ten issues spanning regression-to-the-mean at score extremes, training stability, documentation contradictions, and visualization gaps, with evidence and applied fixes in training, evaluation, and reporting code."
   },
   {
     title: "Brain Tumor MRI Classification",
@@ -124,7 +112,7 @@ export const papers = [
       "This research and mentor evaluation examines how AI-driven risk and predictive systems can support judicial efficiency in countries such as Kenya and Rwanda while introducing governance and fairness concerns. It balances opportunity with caution by discussing algorithmic bias, data limitations, accountability, and public trust. The work argues for context-aware, rights-preserving implementation frameworks rather than one-size-fits-all imports from Global North models."
   },
   {
-    title: "Virtuous Engineering Design — Final Project Part 4",
+    title: "Virtuous Engineering Design: Final Project Part 4",
     category: "Engineering Design",
     file: "/papers/virtuous-engineering-final-project-part-4.pdf",
     summary:
